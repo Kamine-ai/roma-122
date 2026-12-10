@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16090e" />
+    <meta
+      name="description"
+      content="مفاجأة صغيرة لروما… واحتفال ببداية سنة جديدة مليانة حكايات حلوة."
+    />
+    <title>لروما، بكل الحب — New Year 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient--one" aria-hidden="true"></div>
+    <div class="ambient ambient--two" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="hearts" class="hearts" aria-hidden="true"></div>
+
+    <div class="intro" id="intro">
+      <div class="intro__stars" aria-hidden="true"></div>
+      <span class="intro__ornament" aria-hidden="true">✳</span>
+      <p class="eyebrow intro__eyebrow">K e m y</p>
+      <h1 class="intro__title">I have a little<br /><em>surprise</em> for you, <span data-nickname>Roma</span> <span class="pink-heart">♥</span></h1>
+      <p class="intro__note">جاهزة نبدأ حكاية سنة جديدة؟</p>
+      <button class="button button--primary intro__button" id="open-surprise">
+        <span>دوسي هنا يبت</span>
+        <span class="button__arrow" aria-hidden="true">←</span>
+      </button>
+      <span class="intro__hint">My Favorite Person · بس إنتِ وأنا واللحظة دي</span>
+    </div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="لروما، بكل الحب">R<span>♥</span></a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#names">حكايتنا</a>
+        <a href="#letters">رسايل ليكي</a>
+        <a href="#new-year">2027</a>
+      </nav>
+      <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="تشغيل الموسيقى الهادية">
+        <span class="sound-toggle__icon" aria-hidden="true">♫</span>
+        <span id="sound-label">موسيقى</span>
+      </button>
+      <p class="sound-status" id="sound-status" role="status" aria-live="polite"></p>
+    </header>
+
+    <main id="home">
+      <section class="hero section-shell">
+        <div class="hero__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span> إلى الشخص الأقرب لقلبي</p>
+          <h1 class="hero__title">سنة جديدة…<br /><span>وحكايتنا</span> الأحلى.</h1>
+          <p class="hero__description">
+            لروما، عشان وجودك بيخلّي كل بداية أحنّ، وكل لحظة عادية تستاهل نفتكرها.
+          </p>
+          <a class="button button--outline" href="#names">
+            <span>اكتشفي الحكاية</span><span class="button__arrow" aria-hidden="true">↓</span>
+          </a>
+          <div class="hero__signature">
+            <span class="signature-heart">♥</span>
+            <span><b data-sender>Kemy</b>Roma</span>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="رسمة قلب مضيء محاط بالنجوم">
+          <div class="hero-art__halo"></div>
+          <div class="hero-art__orbit hero-art__orbit--one"></div>
+          <div class="hero-art__orbit hero-art__orbit--two"></div>
+          <div class="hero-art__heart">♥</div>
+          <span class="hero-art__spark hero-art__spark--one">✦</span>
+          <span class="hero-art__spark hero-art__spark--two">✧</span>
+          <span class="hero-art__spark hero-art__spark--three">✦</span>
+          <div class="hero-art__caption">you make life feel softer</div>
+        </div>
+        <div class="hero__scroll" aria-hidden="true"><span></span> كمّلي لتحت</div>
+      </section>
+
+      <section class="names section-shell" id="names">
+        <div class="section-heading reveal">
+          <p class="eyebrow">فصل صغير من حكايتنا</p>
+          <h2>في أسماء… <span>بتبقى إحساس.</span></h2>
+          <p>اختاري واحدة، وسيبي الحروف تحكيلك.</p>
+        </div>
+        <div class="name-cards">
+          <article class="name-card reveal">
+            <span class="name-card__number">01 / ليكي</span>
+            <div class="name-card__glow" aria-hidden="true"></div>
+            <div class="name-reveal" id="her-name-output" aria-live="polite">
+              <span class="name-reveal__placeholder">♡</span>
+            </div>
+            <p class="name-card__subtitle" id="her-subtitle">اسمك ليه نغمة لوحده.</p>
+            <button class="button button--card" id="reveal-her-name">
+              <span>اضغطي واكتشفي اسمك ❤️</span><span aria-hidden="true">✦</span>
+            </button>
+          </article>
+          <article class="name-card name-card--sender reveal">
+            <span class="name-card__number">02 / ليا</span>
+            <div class="name-card__glow" aria-hidden="true"></div>
+            <div class="name-reveal" id="sender-name-output" aria-live="polite">
+              <span class="name-reveal__placeholder">؟</span>
+            </div>
+            <p class="name-card__subtitle" id="sender-subtitle">في اسم مستنيكي تعرفيه.</p>
+            <button class="button button--card" id="reveal-sender-name">
+              <span>اضغطي واكتشفي اسمي ❤️</span><span aria-hidden="true">✦</span>
+            </button>
+          </article>
+        </div>
+        <p class="names__footnote">كل اسم في الحكاية دي معمول بمكانه… وإنتِ أحلى مكان فيها.</p>
+      </section>
+
+      <section class="letters section-shell" id="letters">
+        <div class="section-heading reveal">
+          <p class="eyebrow">خمس رسايل صغيرة</p>
+          <h2>كل واحدة مخبّية <span>كلمة ليكي.</span></h2>
+          <p>خدي وقتك… وافتحي اللي قلبك يختاره الأول.</p>
+        </div>
+        <div class="letter-grid">
+          <button class="letter-card reveal" data-message="0">
+            <span class="letter-card__icon">✉</span>
+            <span class="letter-card__label">01 · أول رسالة</span>
+            <span class="letter-card__title">افتحي أول رسالة ليكي</span>
+            <span class="letter-card__open">افتحيها <span>↖</span></span>
+          </button>
+          <button class="letter-card reveal" data-message="1">
+            <span class="letter-card__icon">♡</span>
+            <span class="letter-card__label">02 · حاجة من قلبي</span>
+            <span class="letter-card__title">حاجة عايز أقولها ❤️</span>
+            <span class="letter-card__open">افتحيها <span>↖</span></span>
+          </button>
+          <button class="letter-card reveal" data-message="2">
+            <span class="letter-card__icon">✧</span>
+            <span class="letter-card__label">03 · سر صغير</span>
+            <span class="letter-card__title">سر صغير لروما 🤫</span>
+            <span class="letter-card__open">افتحيها <span>↖</span></span>
+          </button>
+          <button class="letter-card reveal" data-message="3">
+            <span class="letter-card__icon">❀</span>
+            <span class="letter-card__label">04 · من قلبي</span>
+            <span class="letter-card__title">رسالة طالعة من قلبي 💗</span>
+            <span class="letter-card__open">افتحيها <span>↖</span></span>
+          </button>
+          <button class="letter-card letter-card--last reveal" data-message="4">
+            <span class="letter-card__icon">✦</span>
+            <span class="letter-card__label">05 · مفاجأة أخيرة</span>
+            <span class="letter-card__title">لسه في مفاجأة كمان…</span>
+            <span class="letter-card__open">افتحيها <span>↖</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="new-year section-shell" id="new-year">
+        <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+        <div class="new-year__content reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span> فصل جديد بيبدأ</p>
+          <p class="new-year__pretitle">لأحلى حد في دنيتي</p>
+          <h2>Happy New Year<br /><span>2027</span><b>, Roma ♥</b></h2>
+          <div class="countdown" id="countdown" aria-label="الوقت المتبقي لبداية سنة 2027">
+            <div class="countdown__unit"><span id="count-days">000</span><small>يوم</small></div>
+            <span class="countdown__colon">:</span>
+            <div class="countdown__unit"><span id="count-hours">00</span><small>ساعة</small></div>
+            <span class="countdown__colon">:</span>
+            <div class="countdown__unit"><span id="count-minutes">00</span><small>دقيقة</small></div>
+            <span class="countdown__colon">:</span>
+            <div class="countdown__unit"><span id="count-seconds">00</span><small>ثانية</small></div>
+          </div>
+          <p class="countdown__arrived" id="countdown-arrived" hidden>سنة 2027 بدأت — كل سنة وإنتِ أجمل حكاية ♥</p>
+          <div class="new-year__message">
+            <span class="new-year__divider" aria-hidden="true">✦</span>
+            <p>
+كل سنة وإنتِ طيبة يا أجمل حاجة دخلت حياتي. وجودك فارق معايا أكتر ما الكلام يقدر يوصف، وحشاني كل لحظة حلوة عملناها واحنا صغيرين . من قلبي بتمنالك سنة كلها فرح ونجاح وراحة بال، وتوصلي فيها لكل حاجة نفسك فيها. يارب 2027 تجيبلنا ذكريات جديدة نفضل نحكي عنها، وضحك كتير، ولحظات حلوة تقرّبنا أكتر. خليكي دايمًا قريبة… عشان وجودك أجمل بداية لأي سنة جديدة. بحب وجودك في حياتي يا روما ❤️
+            </p>
+            <span class="new-year__signoff">من <b data-sender>حبيبك</b>، ليكي إنتِ</span>
+          </div>
+          <button class="button button--celebrate" id="celebrate">
+            <span>خلّينا نحتفل ✨</span><span aria-hidden="true">♥</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>My Roma Forever ❤️</span>
+      <span class="footer__heart">♥</span>
+      <span>ويا رب حكايتنا تحلى سنة بعد سنة</span>
+    </footer>
+
+    <dialog class="message-modal" id="message-modal" aria-labelledby="modal-title">
+      <form method="dialog"><button class="message-modal__close" aria-label="إغلاق الرسالة">×</button></form>
+      <span class="message-modal__heart" aria-hidden="true">♥</span>
+      <p class="eyebrow" id="modal-eyebrow"></p>
+      <h2 id="modal-title"></h2>
+      <p class="message-modal__body" id="modal-body"></p>
+      <p class="message-modal__signoff" id="modal-signoff"></p>
+    </dialog>
+  </body>
+</html>
